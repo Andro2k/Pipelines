@@ -1,4 +1,5 @@
 # Pipelines de Recuperación de Información (Haystack + BEIR)
+![Python CI](https://github.com/andro2k/pipelines/actions/workflows/python-app.yml/badge.svg)
 
 Implementación modular en **Haystack** de pipelines de indexación, recuperación léxica (**TF-IDF** y **Okapi BM25**) y evaluación comparativa sobre los corpus **SciFact** y **NFCorpus** (`ir_datasets`).
 
