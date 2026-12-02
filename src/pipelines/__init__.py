@@ -1,12 +1,38 @@
 """Pipelines de Haystack para SciFact y NFCorpus."""
 
-from pipelines.config import CORPORA
+from pipelines.components import (
+    BM25Retriever,
+    LexicalDocumentWriter,
+    TextPreprocessor,
+    TfidfRetriever,
+)
+from pipelines.config import CORPORA, K
 from pipelines.data import CorpusLoader, EvalData, load_corpus
 from pipelines.indexing import build_indexing_pipeline, index_corpus
+from pipelines.retrieval import (
+    build_dual_retrieval_pipeline,
+    build_retrieval_pipeline,
+    retrieve,
+    retrieve_both,
+)
 
 __all__ = [
-    "CORPORA", "CorpusLoader", "EvalData", "build_indexing_pipeline",
-    "index_corpus", "load_corpus", "main",
+    "BM25Retriever",
+    "CORPORA",
+    "CorpusLoader",
+    "EvalData",
+    "K",
+    "LexicalDocumentWriter",
+    "TextPreprocessor",
+    "TfidfRetriever",
+    "build_dual_retrieval_pipeline",
+    "build_indexing_pipeline",
+    "build_retrieval_pipeline",
+    "index_corpus",
+    "load_corpus",
+    "main",
+    "retrieve",
+    "retrieve_both",
 ]
 
 
