@@ -7,7 +7,7 @@ from haystack import Document, component
 from pipelines.config import K
 from pipelines.index import MODELS, TOKENS_KEY, LexicalStore
 from pipelines.text import tokenize
-
+from pipelines.metrics import EvaluationSummary, evaluate_query
 
 @component
 class TextPreprocessor:
@@ -92,3 +92,45 @@ class BM25Retriever(_BaseLexicalRetriever):
     """Retriever de Haystack basado en Okapi BM25."""
 
     model = "bm25"
+
+@component
+class RetrievalEvaluator:
+    """Evalúa listas de documentos recuperados por consulta contra los `qrels` de referencia."""
+
+    def __init__(self, model_name: str, corpus_name: str, k: int = K):
+        self.model_name = model_name
+        self.corpus_name = corpus_name
+        self.k = k
+
+    @component.output_types(summary=EvaluationSummary)
+    def run(
+        self,
+        rankings: dict[str, list[Document]],
+        qrels: dict[str, dict[str, int]],
+    ) -> dict[str, EvaluationSummary]:
+        total_p = 0.0
+        total_r = 0.0
+        total_ndcg = 0.0
+        count = 0
+
+        for query_id, rel_map in qrels.items():
+            if not any(rel > 0 for rel in rel_map.values()):
+                continue
+            retrieved_ids = [doc.id for doc in rankings.get(query_id, [])]
+            metrics = evaluate_query(retrieved_ids, rel_map, k=self.k)
+            total_p += metrics.precision
+            total_r += metrics.recall
+            total_ndcg += metrics.ndcg
+            count += 1
+
+        denom = count or 1
+        summary = EvaluationSummary(
+            model=self.model_name,
+            corpus=self.corpus_name,
+            k=self.k,
+            evaluated_queries=count,
+            precision=total_p / denom,
+            recall=total_r / denom,
+            ndcg=total_ndcg / denom,
+        )
+        return {"summary": summary}

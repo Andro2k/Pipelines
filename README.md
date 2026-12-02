@@ -15,4 +15,4 @@ uv run pipelines         # descarga/carga SciFact y NFCorpus (test) y muestra co
 - [x] Parte 1: estructura, dependencias y carga de datos (`pipelines.data`)
 - [x] Parte 2: pipeline de indexación (`pipelines.indexing`)
 - [x] Parte 3: pipeline de recuperación (TF-IDF y BM25)
-- [ ] Parte 4: pipeline de evaluación y comparación por corpus
+- [x] Parte 4: pipeline de evaluación y comparación por corpus
