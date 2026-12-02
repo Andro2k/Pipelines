@@ -1,5 +1,6 @@
 """Pipelines de Haystack para SciFact y NFCorpus."""
 
+from pipelines.cli import run_cli
 from pipelines.components import (
     BM25Retriever,
     LexicalDocumentWriter,
@@ -59,9 +60,9 @@ __all__ = [
     "recall_at_k",
     "retrieve",
     "retrieve_both",
+    "run_cli",
 ]
 
 
 def main() -> None:
-    summaries = evaluate_all_corpora(k=K)
-    print(format_comparison_table(summaries))
+    run_cli()

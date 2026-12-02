@@ -1,18 +1,18 @@
-# Pipelines (Haystack) — SciFact y NFCorpus
+# Pipelines de Recuperación de Información (Haystack + BEIR)
 
-Recuperación de información con tres pipelines de Haystack (indexación, recuperación y evaluación) sobre los dos corpus de la consigna del examen. Sin API web.
+Implementación modular en **Haystack** de pipelines de indexación, recuperación léxica (**TF-IDF** y **Okapi BM25**) y evaluación comparativa sobre los corpus **SciFact** y **NFCorpus** (`ir_datasets`).
 
-## Uso
+## Estado del proyecto
+
+- [x] **Parte 1:** Estructura, dependencias (`uv`) y carga de datos (`pipelines.data`)
+- [x] **Parte 2:** Preprocesamiento léxico y pipeline de indexación (`pipelines.text`, `pipelines.index`, `pipelines.indexing`)
+- [x] **Parte 3:** Pipeline de recuperación con TF-IDF y BM25 (`pipelines.components`, `pipelines.retrieval`)
+- [x] **Parte 4:** Pipeline de evaluación (`Precision@10`, `Recall@10`, `NDCG@10`) y comparación por corpus (`pipelines.metrics`, `pipelines.evaluation`, `pipelines.cli`)
+
+## Instalación y pruebas
 
 ```bash
 uv sync
 uv run pytest            # pruebas con dataset falso (sin descargas)
 uv run pipelines         # descarga/carga SciFact y NFCorpus (test) y muestra conteos
 ```
-
-## Estado
-
-- [x] Parte 1: estructura, dependencias y carga de datos (`pipelines.data`)
-- [x] Parte 2: pipeline de indexación (`pipelines.indexing`)
-- [x] Parte 3: pipeline de recuperación (TF-IDF y BM25)
-- [x] Parte 4: pipeline de evaluación y comparación por corpus
